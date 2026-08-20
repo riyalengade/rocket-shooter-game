@@ -1,0 +1,77 @@
+:root {
+  color-scheme: dark;
+  font-family: Verdana, Geneva, sans-serif;
+  background: #07122c;
+  color: #f7fbff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 0%, #1e3974, #07122c 60%);
+}
+
+.game-shell { width: min(100%, 760px); text-align: center; }
+header { margin-bottom: 16px; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: .04em; }
+.eyebrow { color: #75e5ff; font-weight: bold; letter-spacing: .18em; margin: 0 0 6px; font-size: .76rem; }
+.instructions { color: #c5d5f5; line-height: 1.5; }
+kbd { background: #233d76; border: 1px solid #6589d6; border-radius: 4px; padding: 2px 5px; font-family: inherit; }
+
+.game-frame {
+  position: relative;
+  overflow: hidden;
+  border: 4px solid #75e5ff;
+  border-radius: 18px;
+  box-shadow: 0 0 30px #2d84c966;
+}
+
+canvas { display: block; width: 100%; height: auto; background: #0a1740; }
+.scoreboard {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(.9rem, 3vw, 1.15rem);
+  text-shadow: 1px 1px 2px #000;
+}
+
+.message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  padding: 24px;
+  background: #061333d9;
+}
+.message.hidden { display: none; }
+.message h2, .message p { margin: 0; }
+.message p { color: #c5d5f5; margin-bottom: 10px; }
+button {
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  color: #061333;
+  border: 0;
+  border-radius: 10px;
+  background: #ffe36a;
+  padding: 12px 20px;
+  box-shadow: 0 4px 0 #c99e25;
+}
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 #c99e25; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.touch-controls { display: flex; justify-content: center; gap: 16px; margin-top: 18px; }
+.touch-controls button { min-width: 76px; color: #fff; background: #2851a3; box-shadow: 0 4px 0 #142b61; }
+#fireButton { background: #e95252; box-shadow: 0 4px 0 #922b36; }
+
+@media (min-width: 700px) { .touch-controls { display: none; } }
