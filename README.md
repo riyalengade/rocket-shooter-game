@@ -19,7 +19,7 @@ Unlike Pac-Man (which moves step-by-step on a board grid), space shooters use co
 
 In 2D canvas games, we continuously wipe the screen clean and redraw all objects 60 times per second using `requestAnimationFrame()`.
 
-
+```js
 function gameLoop() {
   // 1. Clear the canvas screen
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -37,10 +37,11 @@ function gameLoop() {
   // 4. Repeat loop 60 FPS
   requestAnimationFrame(gameLoop);
 }
-
+```
 
 🚀 Lesson 3: Controlling the Rocket
 We store the rocket's position in an object and update its X coordinate whenever arrow keys or 'A/D' keys are pressed.
+```js
 const player = {
   x: canvas.width / 2 - 25,
   y: canvas.height - 60,
@@ -64,13 +65,12 @@ function updatePlayer() {
   }
 }
 
-
-
-
+```
 
 
 💥 Lesson 4: Shooting Lasers
 Every time a spacebar is pressed, a new laser object is created and pushed into a lasers array.
+```js
 const lasers = [];
 
 function shootLaser() {
@@ -95,14 +95,13 @@ function updateLasers() {
   }
 }
 
-
-
-
+```
 
 
 
 👾 Lesson 5: Enemies & AABB Collision Detection
 Enemies spawn randomly at the top and move down. We check for collisions between lasers and enemies using Axis-Aligned Bounding Box (AABB) math.
+```js
 // Collision Detection Formula
 function checkCollision(rect1, rect2) {
   return rect1.x < rect2.x + rect2.width &&
@@ -123,13 +122,13 @@ function handleCollisions() {
     });
   });
 }
-
+```
 
 🎯 Challenges & Customization Ideas
 Encourage students to customize their space shooter with these projects:
-Triple Shot Power-Up: Modify shootLaser() to fire 3 lasers at different angles when a power-up item is collected.
-Health Bar & Shield: Give the rocket 3 lives/health points instead of instant Game Over upon hitting an asteroid.
-Boss Fight: Spawn a large Boss Enemy every 1,000 points with a unique movement pattern.
-Starfield Background: Draw animated star particles moving downward to simulate fast space travel!
+* **Triple Shot Power-Up:** Modify shootLaser() to fire 3 lasers at different angles when a power-up item is collected.
+* **Health Bar & Shield:** Give the rocket 3 lives/health points instead of instant Game Over upon hitting an asteroid.
+* **Boss Fight:** Spawn a large Boss Enemy every 1,000 points with a unique movement pattern.
+* **Starfield Background:** Draw animated star particles moving downward to simulate fast space travel!
 
 
